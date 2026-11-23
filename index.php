@@ -14,7 +14,7 @@ class Product
 
 
 $product = new Product();
-$product->name = "Fox <em>Apple</em> & Friends";
+$product->name = "Fox <button>Apple</button>o";
 $product->description = "An apple a day keeps the fox away";
 $product->priceInCents = 299;
 
@@ -46,3 +46,4 @@ $product->priceInCents = 299;
 </body>
 
 </html>
+

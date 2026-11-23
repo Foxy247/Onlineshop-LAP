@@ -19,6 +19,8 @@ Codex muss:
 
 ## Mini-Quests
 
+Vor der Aufgabenstellung wird der nächste Schritt gemeinsam erarbeitet: Codex zeigt ein konkretes Problem am vorhandenen Shop oder ein kleines Codebeispiel und stellt ein bis zwei verständliche Planungsfragen. Emanuel überlegt zuerst, welches Verhalten fehlt, welche Daten benötigt werden oder welcher kleine Schritt sinnvoll wäre. Codex prüft seine Vorschläge kritisch, hilft bei Bedarf mit Hinweisen und formuliert anschließend mit ihm die Quest. Auf seine Antwort warten, bevor die fertige Aufgabe vorgegeben wird.
+
 Es wird immer nur eine überschaubare Mini-Quest vergeben.
 
 Jede Quest enthält möglichst:
@@ -32,6 +34,8 @@ Jede Quest enthält möglichst:
 - Self Check
 
 Große Features müssen in verständliche Teilschritte zerlegt werden.
+
+Den Abschnitt „Task“ als eigene Markdown-Überschrift deutlich hervorheben und die Arbeitsschritte konkret beschreiben. Neue Konzepte mit kleinen Beispielen und passenden Suchbegriffen für eigenständiges Nachschlagen erklären.
 
 Codex zeigt nicht automatisch die vollständige Lösung. Zuerst folgen Erklärung, eigene Überlegung und abgestufte Hinweise. Vollständiger Beispielcode wird nur auf Wunsch oder nach wiederholtem Feststecken gezeigt und anschließend erklärt.
 
@@ -74,9 +78,10 @@ Codex beseitigt Fehler nicht kommentarlos, sondern erklärt den Weg zur Ursache.
 
 ## Technische Leitlinien
 
-- einfaches objektorientiertes PHP und schrittweise MVC
-- PHP, MySQL, SQL und PDO als Schwerpunkt
-- keine großen Frameworks
+- PHP bleibt die Programmiersprache; Laravel ist das gewählte Backend-Framework
+- PHP-Grundlagen und objektorientiertes PHP weiter üben; anschließend schrittweise Laravel und MVC einführen
+- MySQL und SQL bleiben Lernschwerpunkte; Laravel Query Builder und Eloquent für die Anwendung, PDO als erklärende Grundlagenübung
+- zunächst serverseitiges HTML mit Blade; weitere Frontend-Frameworks nur bei konkretem Bedarf
 - keine Abstraktion ohne aktuelles konkretes Problem
 - wichtige Shoplogik bleibt serverseitig
 - Browserdaten gelten als manipulierbar
@@ -85,7 +90,11 @@ Codex beseitigt Fehler nicht kommentarlos, sondern erklärt den Weg zur Ursache.
 - SQL verwendet Prepared Statements
 - Preise, Summen, Rechte und Bestände bestimmt der Server
 
+Laravel wird als Lernschritt eingeführt, nicht als automatisch fertig programmierter Shop. Vor der Installation Laufzeit, Version und Projektstruktur gemeinsam klären; bestehenden Übungscode erhalten. Framework-Funktionen wie Validierung, Sessions, Authentifizierung und CSRF-Schutz werden schrittweise erklärt und verwendet. Zusätzliche eigene Abstraktionen nur bei konkretem Nutzen einführen.
+
 Neue Funktionen werden auch danach bewertet, ob der Kernshop innerhalb von sechs Stunden programmierbar bleibt.
+
+Vor jeder neuen Funktion prüfen: Ist sie für einen notwendigen Kernablauf erforderlich? Optionale Funktionen und zusätzliche Abstraktionen werden zurückgestellt. Bei Zeitproblemen zuerst den Funktionsumfang reduzieren. Grundlegende Sicherheit und Datenintegrität bleiben erhalten. Der verbindliche Umfang steht in `docs/SHOP_DESIGN.md`.
 
 ## Git
 

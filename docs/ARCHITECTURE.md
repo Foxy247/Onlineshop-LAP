@@ -24,23 +24,44 @@ PHP wird auf dem Server ausgeführt. Der Browser erhält das erzeugte HTML. Lern
 
 ## Technologie-Stack
 
+Am 17.11.2026 wurde Laravel als Backend-Framework gewählt. Die Entscheidung beschreibt die Zielarchitektur; der aktuelle Code in `index.php` ist noch keine Laravel-Anwendung.
+
 Für den Kernshop sind vorgesehen:
 
 - PHP
 - objektorientiertes PHP
+- Laravel als Backend-Framework
+- Composer für PHP-Abhängigkeiten und Autoloading
 - HTML
 - CSS
+- Blade für serverseitige HTML-Views
 - MySQL
 - SQL
-- PDO
-- Sessions
+- Laravel Query Builder und Eloquent für Datenzugriffe
+- Laravel-Sessions
 - Git und GitHub
 
-JavaScript und große PHP-Frameworks gehören nicht zum notwendigen Kernshop.
+JavaScript und zusätzliche Frontend-Frameworks gehören nicht zum notwendigen Kernshop. PDO bleibt als Datenzugriffsgrundlage und mögliche kleine Lernübung relevant; eine eigene PDO-Verbindungsklasse wird für den Laravel-Shop nicht parallel entwickelt.
+
+## Vorbereitung der Laravel-Umgebung
+
+Am 17.11.2026 lokal geprüft:
+
+- XAMPP-CLI: PHP 8.0.28
+- PHP im Terminal: 8.5.12 über `~/.config/herd-lite/bin/php`
+- Composer: 2.8.12 über `~/.config/herd-lite/bin/composer`
+
+Ziel ist Laravel 13; laut offizieller Dokumentation benötigt es mindestens PHP 8.3. Die konkrete Version sowie Erweiterungen und Abhängigkeiten werden während der Einrichtung geprüft. Die vorhandene XAMPP-PHP-Laufzeit reicht dafür nicht aus. Die separate Terminal-Laufzeit ändert nicht automatisch die Apache-Konfiguration.
+
+Für die erste Laravel-Ausführung ist der Entwicklungsserver mit der neueren CLI vorgesehen. Falls Apache später verwendet wird, muss er eine passende PHP-Version nutzen und ausschließlich Laravels öffentliches Verzeichnis ausliefern. Konfiguration und Zugangsdaten dürfen nicht über den Webserver erreichbar sein.
+
+Laravel ist noch nicht installiert. Installationsort, Erhalt des bisherigen Übungsstands und konkrete Startbefehle werden gemeinsam vor der Einrichtung festgelegt. Erst danach wird die tatsächlich entstandene Struktur dokumentiert.
+
+Offizielle Grundlagen: [Installation](https://laravel.com/framework/docs/13.x/installation), [Systemvoraussetzungen](https://laravel.com/framework/docs/13.x/deployment#server-requirements).
 
 ## Architekturziel
 
-Der Shop soll schrittweise eine einfache MVC-Struktur erhalten.
+Der Shop soll schrittweise Laravels MVC-Struktur verwenden. Die bisherige Produktdarstellung wird in kleinen Lernschritten übertragen; ein vollständiger Shop wird nicht automatisch erzeugt.
 
 MVC steht für:
 
@@ -57,11 +78,12 @@ Der grundsätzliche Ablauf einer Anfrage soll später so aussehen:
 ```text
 Browser
 → HTTP Request
+→ Laravel-Webroute und Middleware
 → Controller
-→ Model oder Geschäftslogik
-→ Datenbank
+→ Eloquent-Model oder Query Builder bei benötigtem Datenzugriff
+→ Datenbank bei benötigtem Datenzugriff
 → Controller
-→ View
+→ Blade-View
 → HTTP Response
 → Browser
 ```
@@ -108,18 +130,21 @@ Views enthalten keine SQL-Abfragen.
 
 ## Datenbankzugriff
 
-Der geplante Datenbankzugriff erfolgt mit PDO. Eine Datenbankanbindung ist noch nicht implementiert.
+Der geplante Datenbankzugriff erfolgt über Laravel mit Query Builder und Eloquent. Eloquent ordnet Datenbankdatensätze PHP-Objekten zu (Object-Relational Mapping, ORM). Eine Datenbankanbindung ist noch nicht implementiert.
+
+MySQL und SQL bleiben eigenständige Lernziele. Laravel verwendet PDO für den Datenbankzugriff; die Anwendung benötigt dafür keine zusätzliche eigene Verbindungsklasse. Eine kleine direkte PDO-Übung kann Parameterbindung und SQL verdeutlichen.
 
 Dabei gelten folgende Grundsätze:
 
-- Zugangsdaten werden nicht unnötig im Code wiederholt.
-- SQL-Abfragen verwenden Prepared Statements.
+- Zugangsdaten werden über Laravels Konfiguration und Umgebungsvariablen verwaltet; `.env` wird nicht committed.
+- Query Builder und Eloquent verwenden Parameterbindung für Werte. Bei eigenen SQL-Abfragen Werte binden, nicht in den SQL-Text einsetzen; dynamische Spaltennamen müssen separat zugelassen werden.
 - Datenbankfehler werden während der Entwicklung nachvollziehbar untersucht.
 - Verbindungen und Abfragen werden an einer klar erkennbaren Stelle organisiert.
 - Tabellenbeziehungen werden mit geeigneten Schlüsseln und Constraints abgesichert.
+- Tabellenänderungen werden mit Migrationen nachvollziehbar verwaltet.
 - Zusammengehörige Bestellvorgänge verwenden später eine Transaktion.
 
-Die konkrete PDO-Klasse oder Verbindungsstruktur wird erst während der entsprechenden Quest festgelegt.
+Die konkrete Konfiguration, Migrationen und Models entstehen erst in den jeweiligen Quests.
 
 ## Sessions
 
@@ -129,7 +154,7 @@ Sessions werden für zustandsbezogene Funktionen verwendet, insbesondere für:
 - angemeldeten Benutzer
 - gegebenenfalls kurzlebige Rückmeldungen
 
-Eine Session muss ausdrücklich gestartet werden, bevor Sessiondaten gelesen oder verändert werden.
+In einer Laravel-Webanwendung übernimmt die Session-Middleware den Lebenszyklus. Der Anwendungscode verwendet Laravels Session-Funktionen statt zusätzlich `session_start()` und direkten Zugriff auf `$_SESSION` einzuführen. Der Unterschied zum manuellen PHP-Ablauf gehört zu den Lernzielen.
 
 ## Vertrauensgrenze
 
@@ -150,7 +175,7 @@ total = 2.00
 discount = 90%
 ```
 
-Preise, Summen, Verfügbarkeit, Bestand, Benutzerrechte und Bestellzugehörigkeit werden von der Anwendung anhand vertrauenswürdiger Daten bestimmt.
+Preise, Summen, das Vorhandensein von Produkten, Benutzerrechte und Bestellzugehörigkeit werden von der Anwendung anhand vertrauenswürdiger Daten bestimmt. Falls später Bestände oder zusätzliche Produktstatus ergänzt werden, gelten dafür dieselben serverseitigen Prüfregeln.
 
 ## Sicherheitsgrundsätze
 
@@ -164,6 +189,8 @@ Von Beginn an gelten:
 - Berechtigungen und Eigentum serverseitig prüfen
 - zustandsverändernde Formulare gegen CSRF absichern
 - keine vertraulichen Daten im Repository speichern
+
+Im Laravel-Teil werden dafür die vorgesehenen Framework-Funktionen genutzt: Validierung, standardmäßig escapte Blade-Ausgaben mit `{{ ... }}`, CSRF-Schutz für Webformulare, Hashing, Authentifizierung und Autorisierung. Die fachlichen Berechtigungen und Regeln müssen trotzdem ausdrücklich umgesetzt werden. Ungeescapte Blade-Ausgabe mit `{!! ... !!}` ist für untrusted Produkt- oder Benutzerdaten ungeeignet.
 
 Sicherheit wird nicht erst am Projektende ergänzt, sondern in den jeweils relevanten Quests berücksichtigt.
 
@@ -186,11 +213,17 @@ Benutzer erhalten verständliche Fehlermeldungen. Interne technische Details sol
 
 Die Architektur muss einfach genug bleiben, damit der Kernshop nach ausreichender Übung innerhalb von sechs Stunden programmiert werden kann.
 
+PHP-Grundlagen und Laravels vorhandene MVC-, Datenbank- und Sicherheitsfunktionen bilden die Grundlage. Kein vollständiger Eigenbau muss vor der Laravel-Einführung abgeschlossen werden. Zusätzliche technische Bausteine benötigen einen konkreten Nutzen für den aktuellen Kernablauf. Der fachliche Mindestumfang steht in `SHOP_DESIGN.md`.
+
+Bootstrap darf für Layout und fertige HTML-/CSS-Komponenten verwendet werden; es ist optional und noch nicht eingebunden. Fachliche Regeln bleiben unabhängig von der Darstellung serverseitig umgesetzt.
+
+Verwendete Konzepte sollen mit üblichen Begriffen in offizieller Dokumentation und über Suchmaschinen nachvollziehbar sein. Gefundene Beispiele werden auf Verständlichkeit, Sicherheit und Kompatibilität mit der eingesetzten PHP-Version geprüft.
+
 Deshalb werden nicht automatisch eingeführt:
 
-- große Frameworks
+- weitere Backend- oder Frontend-Frameworks
 - komplexes Routing
-- Dependency-Injection-Container
+- eigene Dependency-Injection-Container zusätzlich zu Laravel
 - Repository Pattern
 - Service Layer
 - Event-Systeme
@@ -221,12 +254,11 @@ Die Übersicht zeigt die Anwendungs- und Harness-Dateien. Sie wird bei tatsächl
 
 Folgende technische Entscheidungen sind bewusst noch offen:
 
-- genaue Ordnerstruktur des Shopcodes
-- konkretes Routing
-- Composer-Autoloading
-- Namespaces
-- genaue PDO-Verbindungsklasse
+- Installations- und Übertragungsschritte für die Laravel-Anwendung
+- konkrete Laravel-Version und geprüfte lokale Startkonfiguration
+- konkrete Shoprouten, Controller, Models und Migrationen innerhalb der Laravel-Konventionen
+- konkrete Authentifizierungsumsetzung und gegebenenfalls Einsatz eines Starter-Kits
 - weiterführender Testablauf
 - CSS-Struktur
 
-Diese Entscheidungen werden schrittweise anhand des tatsächlichen Projektstands getroffen.
+Composer-Autoloading und Namespaces werden mit Laravel eingeführt; eine eigene PDO-Verbindungsklasse ist nicht geplant. Die noch offenen Entscheidungen werden schrittweise anhand des tatsächlichen Projektstands getroffen.

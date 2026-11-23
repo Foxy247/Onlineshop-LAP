@@ -8,6 +8,16 @@ Die Roadmap beschreibt, wann große Themen behandelt werden. Diese Datei beschre
 
 Ein Lernziel gilt nicht allein deshalb als erreicht, weil der Code funktioniert. Die wesentlichen Zusammenhänge müssen auch verständlich erklärt werden können.
 
+## Priorität und selbstständiges Arbeiten
+
+Die für den Mindestumfang aus `SHOP_DESIGN.md` benötigten Kenntnisse werden zuerst geübt. Die übrigen Lernziele sind Vertiefungen und verlangen keine zusätzlichen Shopfunktionen im Sechs-Stunden-Durchlauf. Bestände und zusätzliche Produktstatus gehören zu diesen Erweiterungen.
+
+Emanuel soll vor einer Aufgabe selbst überlegen können, welches Problem vorliegt, welche Daten benötigt werden und welcher kleine Schritt zum nächsten Meilenstein führt. Vorschläge werden gemeinsam geprüft und in eine überschaubare Aufgabe übersetzt.
+
+Ziel ist, den Kernshop ohne KI-Hilfe mithilfe von Suchmaschinen und Dokumentation umsetzen zu können. Dazu gehören passende Suchbegriffe, das Lesen offizieller Beispiele, deren Anpassung an den eigenen Code und das eigenständige Testen. Bootstrap-Komponenten dürfen die Gestaltung vereinfachen, sofern ihre Verwendung verstanden wird.
+
+Laravel ist als Backend-Framework gewählt. Seine Verwendung ergänzt die PHP-, HTTP-, SQL- und Sicherheitsgrundlagen. Die folgenden Ziele beschreiben zu erlernende Fähigkeiten und bestätigen noch keine Laravel-Kenntnisse.
+
 ## PHP-Grundlagen
 
 Emanuel soll verstehen und anwenden können:
@@ -62,15 +72,38 @@ Emanuel soll verstehen und anwenden können:
 - Komposition
 - Abhängigkeiten zwischen Objekten
 
-Später können bei einem konkreten Bedarf ergänzt werden:
+Mit Laravel werden am konkreten Beispiel eingeführt:
 
 - Namespaces
-- Autoloading
+- Composer-Abhängigkeiten und Autoloading
+
+Später können bei einem konkreten Bedarf ergänzt werden:
+
 - Vererbung
 - Interfaces
 - abstrakte Klassen
 
 Diese Konzepte werden nicht allein deshalb eingesetzt, weil sie existieren.
+
+## Laravel-Grundlagen
+
+Emanuel soll verstehen und anwenden können:
+
+- PHP als Sprache und Laravel als Framework unterscheiden
+- die PHP-Laufzeit des Terminals von der des Webservers unterscheiden
+- Composer und Artisan ihren Aufgaben zuordnen
+- eine Laravel-Anwendung mit passender PHP-Version einrichten und starten
+- die tatsächlich erzeugte Projektstruktur und den öffentlichen Einstiegspunkt erklären
+- Konfiguration und Umgebungsvariablen verwenden, ohne Zugangsdaten zu veröffentlichen
+- Webrouten, Controller und Blade-Views verbinden
+- Daten an Views übergeben und mit `{{ ... }}` sicher ausgeben
+- Query Builder und Eloquent verwenden und ihre Beziehung zu SQL erklären
+- Migrationen und einfache Testdaten verwenden
+- Laravel-Validierung, Sessions, CSRF-Schutz, Hashing und Authentifizierung gezielt nutzen
+- eigene Shoplogik von bereitgestellten Framework-Funktionen unterscheiden
+- Fehler anhand von Fehlermeldungen, Logs und tatsächlichem Request Flow untersuchen
+
+Die Lernschritte beginnen mit einer einfachen Route und View; zusätzliche Pakete und umfangreiche Starter-Kits werden nicht allein wegen ihrer Verfügbarkeit eingeführt.
 
 ## HTTP und Webentwicklung
 
@@ -99,6 +132,8 @@ Emanuel soll verstehen und anwenden können:
 - wie ein angemeldeter Benutzer in einer Session erkannt wird
 - wie Sessiondaten beim Logout beendet werden
 - welche Sicherheitsprobleme bei Sessions entstehen können
+
+Der manuelle Ablauf mit `session_start()` und `$_SESSION` dient dem Grundlagenverständnis. Im Laravel-Shop werden die Session-Middleware und Laravels Session-Funktionen verwendet; beide Ansätze werden nicht parallel im selben Request eingerichtet.
 
 ## MVC
 
@@ -139,11 +174,12 @@ Emanuel soll den Weg einer Anfrage erklären können:
 ```text
 Browser
 → Request
+→ Laravel-Webroute und Middleware
 → Controller
-→ Model oder Geschäftslogik
-→ Datenbank
+→ Model oder Geschäftslogik, falls benötigt
+→ Datenbank, falls benötigt
 → Controller
-→ View
+→ Blade-View
 → Response
 → Browser
 
@@ -190,9 +226,9 @@ Emanuel soll erklären können:
 - wie Primär- und Fremdschlüssel diese Beziehungen abbilden
 - warum Bestellung und Bestellpositionen gemeinsam gespeichert werden müssen
 
-## PDO
+## PDO als Grundlagenverständnis
 
-Emanuel soll verstehen und anwenden können:
+An einer kleinen Übung soll Emanuel die folgenden Konzepte nachvollziehen können. Dafür muss nicht zusätzlich ein vollständiger Shop mit eigener PDO-Schicht gebaut werden:
 
 - eine PDO-Verbindung herstellen
 - Verbindungsfehler erkennen
@@ -206,6 +242,18 @@ Emanuel soll verstehen und anwenden können:
 - PDO-Fehler während der Entwicklung untersuchen
 - Datenbanktransaktionen beginnen, bestätigen und zurückrollen
 
+## Datenzugriff im Laravel-Shop
+
+Emanuel soll verstehen und anwenden können:
+
+- MySQL über Laravels Konfiguration anbinden
+- Tabellen und Constraints mit Migrationen verwalten
+- Datensätze mit Query Builder und Eloquent lesen und schreiben
+- Models und Beziehungen Datenbanktabellen zuordnen
+- Parameterbindung von unsicher zusammengesetztem SQL unterscheiden
+- SQL-Abfragen unabhängig vom ORM erklären und üben
+- zusammengehörige Schreibvorgänge mit Laravel-Transaktionen absichern
+
 ## Warenkorb
 
 Emanuel soll erklären und umsetzen können:
@@ -214,7 +262,7 @@ Emanuel soll erklären und umsetzen können:
 - warum Produkt-ID und Menge ausreichen können
 - wie ein Warenkorb in der Session gespeichert wird
 - wie Produktdaten anhand ihrer IDs geladen werden
-- wie ungültige oder nicht mehr verfügbare Produkte behandelt werden
+- wie ungültige oder nicht mehr vorhandene Produkte behandelt werden
 - wie Mengen validiert werden
 - wie Produkte entfernt werden
 - wie die Gesamtsumme aus vertrauenswürdigen Preisen berechnet wird
@@ -232,6 +280,8 @@ Emanuel soll verstehen und anwenden können:
 - einen Benutzer in der Session speichern
 - einen Benutzer abmelden
 - Authentifizierung und Autorisierung unterscheiden
+
+Im Laravel-Shop werden die vorgesehenen Authentifizierungs- und Hash-Funktionen verwendet. `password_hash()` und `password_verify()` bleiben Grundlagen zum Verständnis sicherer Passwortspeicherung; eine zweite eigene Login-Lösung wird nicht parallel implementiert.
 
 ## Bestellung und Checkout
 
@@ -261,6 +311,7 @@ Emanuel soll die folgenden Risiken verstehen und passende Schutzmaßnahmen anwen
 
 - dynamische Browserausgaben erkennen
 - Ausgaben mit `htmlspecialchars()` schützen
+- Blades standardmäßig escapte Ausgabe mit `{{ ... }}` verwenden und von ungeescapter Ausgabe unterscheiden
 - Eingabevalidierung und Ausgabe-Escaping unterscheiden
 
 ### Authentifizierung und Autorisierung
@@ -277,12 +328,14 @@ Emanuel soll die folgenden Risiken verstehen und passende Schutzmaßnahmen anwen
 - CSRF-Tokens in Formularen mitsenden
 - Tokens vor einer Aktion prüfen
 
+Im Laravel-Shop übernimmt die Web-Middleware die Prüfung; Formulare verwenden die dafür vorgesehene Token-Einbindung. Emanuel soll den Mechanismus erklären können, ohne ein zweites CSRF-System daneben zu bauen.
+
 ### Manipulierte Shopdaten
 
 - Produktpreise nicht aus dem Browser übernehmen
 - Gesamtsummen serverseitig berechnen
-- Produktverfügbarkeit erneut prüfen
-- Mengen und Lagerbestand erneut prüfen
+- Vorhandensein der Produkte im Katalog erneut prüfen
+- Mengen erneut prüfen; Lagerbestände erst bei der entsprechenden Erweiterung prüfen
 - Benutzer- und Bestellzugehörigkeit kontrollieren
 
 ## Fehlerbehandlung und Debugging
@@ -351,9 +404,14 @@ Dazu soll er:
 - die notwendige Reihenfolge selbst planen
 - die Datenbankbeziehungen erklären
 - die grundlegende Projektstruktur selbst aufbauen
+- Laravel-Werkzeuge und Projektkonventionen selbstständig verwenden
 - typische Fehler selbstständig eingrenzen
 - unnötige Funktionen weglassen
 - den Kernshop vollständig testen
 - wichtige Sicherheitsregeln auch unter Zeitdruck anwenden
 
 Die sechs Stunden messen nicht die erste Lernphase. Sie bilden einen späteren, vorbereiteten Abschlussdurchlauf.
+
+## Übertragung auf andere Aufgabenstellungen
+
+Der Shop ist ein Lernbeispiel. Emanuel soll Anforderungen auch bei einer anderen Webanwendung in Datenmodell, Beziehungen, Benutzerrechte, Formulare und Abläufe übersetzen können. Kleine Transferübungen, etwa zu Kursanmeldungen oder eigenen Inseraten, sollen dieses Verständnis prüfen. Dafür ist kein vollständiges zweites Großprojekt erforderlich.

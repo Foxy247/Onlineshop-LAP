@@ -8,6 +8,12 @@ Die Lernphase darf länger dauern. Nach ausreichender Übung soll der definierte
 
 Die Roadmap beschreibt große Lern- und Entwicklungsabschnitte. Konkrete Mini-Quests entstehen jeweils aus dem aktuellen Projektstand.
 
+Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang vor Erweiterungen. Nach Übungsdurchläufen werden Zeitbedarf und Umfang überprüft; die Machbarkeit in sechs Stunden wird nicht vorausgesetzt. Tests und Fehlersuche gehören zum Zeitbudget. Bei Zeitproblemen werden optionale Funktionen zurückgestellt, nicht grundlegende Sicherheit oder Datenintegrität.
+
+Vor jeder Mini-Quest werden Problem, mögliche Lösungswege und der nächste kleine Schritt gemeinsam besprochen.
+
+Laravel ist seit dem 17.11.2026 als Backend-Framework gewählt. PHP-Grundlagen bleiben Teil des Lernwegs; der bisherige Übungscode wird schrittweise übertragen. Laravel ist noch nicht installiert. Der Shop dient zugleich als Übungsbeispiel für übertragbare Webanwendungs-Kenntnisse; die konkrete LAP-Aufgabe muss kein Shop sein. Die sechs Stunden bleiben ein internes Übungsziel und keine hier bestätigte Prüfungszeit.
+
 ## Kapitel 0 – Agent Harness und Projektgrundlagen
 
 - Arbeitsregeln für Codex festlegen
@@ -32,26 +38,42 @@ Die Roadmap beschreibt große Lern- und Entwicklungsabschnitte. Konkrete Mini-Qu
 - Produktübersicht darstellen
 - dynamische Werte sicher in HTML ausgeben
 
-## Kapitel 3 – MySQL und PDO
+## Übergang nach Kapitel 2 – Laravel kennenlernen
+
+- PHP-Laufzeiten, Composer und die Laravel-Voraussetzungen unterscheiden und prüfen
+- bestehenden Übungsstand erhalten und die Laravel-Projektstruktur gemeinsam vorbereiten
+- Laravel einrichten und lokal mit einer passenden PHP-Version ausführen
+- tatsächlich erzeugte Dateien und den Einstiegspunkt der Anwendung untersuchen
+- Artisan, Namespaces und Composer-Autoloading am konkreten Beispiel kennenlernen
+- eine einfache Webroute und eine Blade-View verstehen
+- Daten an eine View übergeben und dynamische Werte sicher ausgeben
+- Produktdarstellung schrittweise in Route, Controller und View übertragen
+
+## Kapitel 3 – MySQL, SQL und Laravel-Datenzugriff
 
 - Datenbank und Produkttabelle erstellen
 - Primärschlüssel und passende Datentypen verstehen
-- PDO-Verbindung herstellen
-- Produkte mit SQL speichern und auslesen
-- Prepared Statements verwenden
+- SQL-Abfragen selbst schreiben und erklären
+- PDO und Prepared Statements bei Bedarf in einer kleinen Grundlagenübung nachvollziehen
+- Laravel-Datenbankkonfiguration und Umgebungsvariablen verstehen; keine Zugangsdaten committen
+- Produkttabelle mit einer Migration erstellen und Testdaten anlegen
+- Produkte mit Query Builder und Eloquent speichern und auslesen
+- Tabellenbeziehungen und Parameterbindung verstehen; SQL trotz ORM weiter üben
 - Datenbankfehler systematisch untersuchen
 
-## Kapitel 4 – Einfache MVC-Struktur
+## Kapitel 4 – MVC in Laravel vertiefen
 
 - Request Flow nachvollziehen
 - Model, View und Controller unterscheiden
+- Webrouten, Middleware, Controller, Eloquent-Models und Blade-Views zuordnen
 - Darstellung, Steuerung und Datenzugriff trennen
 - bestehende Produktdarstellung schrittweise strukturieren
 - nur notwendige Abstraktionen einführen
 
 ## Kapitel 5 – Warenkorb
 
-- Session starten und verstehen
+- Zweck und Lebenszyklus einer Session verstehen
+- Laravel-Sessionzugriff verwenden und vom manuellen `session_start()` unterscheiden
 - Produkt-ID und Menge entgegennehmen
 - Eingaben serverseitig validieren
 - Produkte zum Warenkorb hinzufügen
@@ -65,8 +87,7 @@ Die Roadmap beschreibt große Lern- und Entwicklungsabschnitte. Konkrete Mini-Qu
 
 - Benutzer in der Datenbank speichern
 - Registrierungsdaten validieren
-- Passwörter mit `password_hash()` speichern
-- Login mit `password_verify()` prüfen
+- Laravels Authentifizierung und Hash-Funktionen verwenden und die zugrunde liegenden Passwortkonzepte erklären
 - angemeldete Benutzer in der Session verwalten
 - Authentifizierung und Autorisierung unterscheiden
 
@@ -97,7 +118,7 @@ Der Kernshop wird nach der Lernphase erneut von Grund auf umgesetzt.
 
 Zum Kern gehören:
 
-- Projektgrundlage und PDO-Verbindung
+- Laravel-Projektgrundlage und MySQL-Anbindung
 - Produktliste aus MySQL
 - Session-Warenkorb
 - Mengenänderung und Entfernen
@@ -115,6 +136,8 @@ Während des Abschlussdurchlaufs wird dokumentiert:
 - welche Fehler wiederholt auftreten
 - welche Konzepte noch geübt werden müssen
 
+Danach werden kleine abweichende Aufgabenstellungen geübt, beispielsweise Kursanmeldungen oder eigene Inserate. Schwerpunkt ist die selbstständige Übertragung von Datenmodellierung, Rechten und Abläufen; ein kompletter zweiter Anwendungstyp gehört nicht automatisch zum Kernshop.
+
 ## Spätere Erweiterungen
 
 Diese Funktionen gehören nicht automatisch zum Sechs-Stunden-Kern:
@@ -126,6 +149,7 @@ Diese Funktionen gehören nicht automatisch zum Sechs-Stunden-Kern:
 - Passwortänderung
 - Administrationsbereich
 - Lagerverwaltung
+- Bestandsprüfungen und zusätzliche Produktstatus
 - Rabatte und Gutscheine
 - E-Mail-Versand
 - Zahlungsanbieter

@@ -8,6 +8,14 @@ Er soll die wichtigsten Abläufe eines einfachen Shops verständlich darstellen.
 
 Der Kernshop soll nach ausreichender Übung innerhalb von sechs Stunden programmiert werden können.
 
+## Verbindlicher Mindestumfang
+
+Zum Kern gehören Produktliste, Session-Warenkorb mit Mengenänderung und Entfernen, serverseitige Summen, Registrierung, Login und Logout, einfache Bestellungen mit Bestellpositionen und historischen Preisen sowie die Anzeige eigener Bestellungen.
+
+Produkte im Katalog gelten im Kernshop als bestellbar. Bestände, Lagerverwaltung und zusätzliche Produktstatus sind Erweiterungen. Eine Mengenangabe muss trotzdem eine positive ganze Zahl innerhalb eines serverseitig festgelegten zulässigen Bereichs sein.
+
+Erweiterungen werden erst nach einem funktionierenden und geprüften Kern betrachtet. Ob der Mindestumfang in sechs Stunden umsetzbar ist, wird anhand von Übungsdurchläufen überprüft und bei Bedarf gemeinsam neu abgegrenzt.
+
 ## Benutzerrollen
 
 ### Gast
@@ -41,17 +49,15 @@ Er kann später als Erweiterung ergänzt werden.
 
 ## Produktübersicht
 
-Die Produktübersicht zeigt alle verfügbaren Produkte.
+Die Produktübersicht zeigt die Produkte des Katalogs.
 
 Ein Produkt besitzt aus Kundensicht:
 
 - einen Namen
 - eine Beschreibung
 - einen Preis
-- einen verfügbaren Bestand
-- einen Status, ob es aktuell angeboten wird
 
-Nicht verfügbare Produkte dürfen nicht in den Warenkorb gelegt werden.
+Nicht vorhandene Produkte dürfen nicht in den Warenkorb gelegt werden.
 
 Eine eigene Produktdetailseite ist eine spätere Erweiterung.
 
@@ -71,9 +77,9 @@ Der Warenkorb gilt nur für die aktuelle Sitzung im Browser. Eine dauerhafte Spe
 ## Fachliche Warenkorbregeln
 
 - Eine Menge muss mindestens `1` betragen.
-- Eine Menge darf den verfügbaren Bestand nicht überschreiten.
+- Eine Menge muss eine ganze Zahl sein und im serverseitig festgelegten zulässigen Bereich liegen.
 - Nicht vorhandene Produkte dürfen nicht hinzugefügt werden.
-- Nicht mehr verfügbare Produkte dürfen nicht bestellt werden.
+- Nicht mehr vorhandene Produkte dürfen nicht bestellt werden.
 - Für die Berechnung gilt immer der aktuell gültige Produktpreis.
 - Übermittelte oder manipulierte Preisangaben des Browsers werden nicht übernommen.
 
@@ -107,9 +113,8 @@ Nur ein angemeldeter Kunde kann den Checkout durchführen.
 Vor dem Abschluss werden noch einmal geprüft:
 
 - ob der Warenkorb Produkte enthält
-- ob die Produkte noch verfügbar sind
+- ob die Produkte noch im Katalog vorhanden sind
 - ob die Mengen gültig sind
-- ob ausreichend Bestand vorhanden ist
 - welche Preise aktuell gelten
 
 Der Kernshop verwendet keinen echten Zahlungsanbieter.
@@ -149,9 +154,7 @@ Wenn eine Aktion nicht durchgeführt werden kann, erhält der Benutzer eine vers
 Beispiele:
 
 - Produkt wurde nicht gefunden
-- Produkt ist nicht verfügbar
 - Menge ist ungültig
-- Bestand reicht nicht aus
 - E-Mail-Adresse wird bereits verwendet
 - Zugangsdaten sind ungültig
 - Warenkorb ist leer
@@ -162,6 +165,8 @@ Fehler dürfen keine Bestellung mit ungültigen oder unvollständigen Daten erze
 
 Folgende Funktionen sind mögliche spätere Erweiterungen:
 
+- Lagerbestand, Bestandsprüfungen und Lagerverwaltung
+- zusätzliche Produktstatus wie aktiv oder inaktiv
 - Produktdetailseiten
 - Produktbilder und Datei-Uploads
 - Kategorien
@@ -183,7 +188,7 @@ Folgende Funktionen sind mögliche spätere Erweiterungen:
 
 Der Kernshop ist fachlich vollständig, wenn ein Benutzer:
 
-1. verfügbare Produkte ansehen kann,
+1. Produkte des Katalogs ansehen kann,
 2. Produkte mit gültiger Menge in den Warenkorb legen kann,
 3. den Warenkorb verändern kann,
 4. eine serverseitig bestimmte Gesamtsumme sieht,
