@@ -78,10 +78,9 @@ Codex beseitigt Fehler nicht kommentarlos, sondern erklärt den Weg zur Ursache.
 
 ## Technische Leitlinien
 
-- PHP bleibt die Programmiersprache; Laravel ist das gewählte Backend-Framework
-- PHP-Grundlagen und objektorientiertes PHP weiter üben; anschließend schrittweise Laravel und MVC einführen
-- MySQL und SQL bleiben Lernschwerpunkte; Laravel Query Builder und Eloquent für die Anwendung, PDO als erklärende Grundlagenübung
-- zunächst serverseitiges HTML mit Blade; weitere Frontend-Frameworks nur bei konkretem Bedarf
+- einfaches objektorientiertes PHP und schrittweise MVC
+- PHP, MySQL, SQL und PDO als Schwerpunkt
+- Kernshop zunächst in PHP ohne Backend-Framework umsetzen
 - keine Abstraktion ohne aktuelles konkretes Problem
 - wichtige Shoplogik bleibt serverseitig
 - Browserdaten gelten als manipulierbar
@@ -89,8 +88,6 @@ Codex beseitigt Fehler nicht kommentarlos, sondern erklärt den Weg zur Ursache.
 - Ausgaben werden sicher escaped
 - SQL verwendet Prepared Statements
 - Preise, Summen, Rechte und Bestände bestimmt der Server
-
-Laravel wird als Lernschritt eingeführt, nicht als automatisch fertig programmierter Shop. Vor der Installation Laufzeit, Version und Projektstruktur gemeinsam klären; bestehenden Übungscode erhalten. Framework-Funktionen wie Validierung, Sessions, Authentifizierung und CSRF-Schutz werden schrittweise erklärt und verwendet. Zusätzliche eigene Abstraktionen nur bei konkretem Nutzen einführen.
 
 Neue Funktionen werden auch danach bewertet, ob der Kernshop innerhalb von sechs Stunden programmierbar bleibt.
 

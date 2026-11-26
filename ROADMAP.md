@@ -8,11 +8,11 @@ Die Lernphase darf länger dauern. Nach ausreichender Übung soll der definierte
 
 Die Roadmap beschreibt große Lern- und Entwicklungsabschnitte. Konkrete Mini-Quests entstehen jeweils aus dem aktuellen Projektstand.
 
-Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang vor Erweiterungen. Nach Übungsdurchläufen werden Zeitbedarf und Umfang überprüft; die Machbarkeit in sechs Stunden wird nicht vorausgesetzt. Tests und Fehlersuche gehören zum Zeitbudget. Bei Zeitproblemen werden optionale Funktionen zurückgestellt, nicht grundlegende Sicherheit oder Datenintegrität.
+Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang vor Erweiterungen. Nach Übungsdurchläufen werden Zeitbedarf und Umfang überprüft. Das Sechs-Stunden-Ziel umfasst auch Tests und Fehlersuche. Bei Zeitproblemen werden optionale Funktionen zurückgestellt. Grundlegende Sicherheit und Datenintegrität bleiben erforderlich.
 
 Vor jeder Mini-Quest werden Problem, mögliche Lösungswege und der nächste kleine Schritt gemeinsam besprochen.
 
-Laravel ist seit dem 17.11.2026 als Backend-Framework gewählt. PHP-Grundlagen bleiben Teil des Lernwegs; der bisherige Übungscode wird schrittweise übertragen. Laravel ist noch nicht installiert. Der Shop dient zugleich als Übungsbeispiel für übertragbare Webanwendungs-Kenntnisse; die konkrete LAP-Aufgabe muss kein Shop sein. Die sechs Stunden bleiben ein internes Übungsziel und keine hier bestätigte Prüfungszeit.
+Der Shop wird zunächst in PHP ohne Backend-Framework aufgebaut. Er dient als Übungsbeispiel für Kenntnisse, die sich auf andere Webanwendungen übertragen lassen. Die sechs Stunden sind ein internes Übungsziel.
 
 ## Kapitel 0 – Agent Harness und Projektgrundlagen
 
@@ -38,42 +38,26 @@ Laravel ist seit dem 17.11.2026 als Backend-Framework gewählt. PHP-Grundlagen b
 - Produktübersicht darstellen
 - dynamische Werte sicher in HTML ausgeben
 
-## Übergang nach Kapitel 2 – Laravel kennenlernen
-
-- PHP-Laufzeiten, Composer und die Laravel-Voraussetzungen unterscheiden und prüfen
-- bestehenden Übungsstand erhalten und die Laravel-Projektstruktur gemeinsam vorbereiten
-- Laravel einrichten und lokal mit einer passenden PHP-Version ausführen
-- tatsächlich erzeugte Dateien und den Einstiegspunkt der Anwendung untersuchen
-- Artisan, Namespaces und Composer-Autoloading am konkreten Beispiel kennenlernen
-- eine einfache Webroute und eine Blade-View verstehen
-- Daten an eine View übergeben und dynamische Werte sicher ausgeben
-- Produktdarstellung schrittweise in Route, Controller und View übertragen
-
-## Kapitel 3 – MySQL, SQL und Laravel-Datenzugriff
+## Kapitel 3 – MySQL und PDO
 
 - Datenbank und Produkttabelle erstellen
 - Primärschlüssel und passende Datentypen verstehen
-- SQL-Abfragen selbst schreiben und erklären
-- PDO und Prepared Statements bei Bedarf in einer kleinen Grundlagenübung nachvollziehen
-- Laravel-Datenbankkonfiguration und Umgebungsvariablen verstehen; keine Zugangsdaten committen
-- Produkttabelle mit einer Migration erstellen und Testdaten anlegen
-- Produkte mit Query Builder und Eloquent speichern und auslesen
-- Tabellenbeziehungen und Parameterbindung verstehen; SQL trotz ORM weiter üben
+- PDO-Verbindung herstellen
+- Produkte mit SQL speichern und auslesen
+- Prepared Statements verwenden
 - Datenbankfehler systematisch untersuchen
 
-## Kapitel 4 – MVC in Laravel vertiefen
+## Kapitel 4 – Einfache MVC-Struktur
 
 - Request Flow nachvollziehen
 - Model, View und Controller unterscheiden
-- Webrouten, Middleware, Controller, Eloquent-Models und Blade-Views zuordnen
 - Darstellung, Steuerung und Datenzugriff trennen
 - bestehende Produktdarstellung schrittweise strukturieren
 - nur notwendige Abstraktionen einführen
 
 ## Kapitel 5 – Warenkorb
 
-- Zweck und Lebenszyklus einer Session verstehen
-- Laravel-Sessionzugriff verwenden und vom manuellen `session_start()` unterscheiden
+- Session starten und verstehen
 - Produkt-ID und Menge entgegennehmen
 - Eingaben serverseitig validieren
 - Produkte zum Warenkorb hinzufügen
@@ -87,7 +71,8 @@ Laravel ist seit dem 17.11.2026 als Backend-Framework gewählt. PHP-Grundlagen b
 
 - Benutzer in der Datenbank speichern
 - Registrierungsdaten validieren
-- Laravels Authentifizierung und Hash-Funktionen verwenden und die zugrunde liegenden Passwortkonzepte erklären
+- Passwörter mit `password_hash()` speichern
+- Login mit `password_verify()` prüfen
 - angemeldete Benutzer in der Session verwalten
 - Authentifizierung und Autorisierung unterscheiden
 
@@ -118,7 +103,7 @@ Der Kernshop wird nach der Lernphase erneut von Grund auf umgesetzt.
 
 Zum Kern gehören:
 
-- Laravel-Projektgrundlage und MySQL-Anbindung
+- Projektgrundlage und PDO-Verbindung
 - Produktliste aus MySQL
 - Session-Warenkorb
 - Mengenänderung und Entfernen
@@ -136,7 +121,7 @@ Während des Abschlussdurchlaufs wird dokumentiert:
 - welche Fehler wiederholt auftreten
 - welche Konzepte noch geübt werden müssen
 
-Danach werden kleine abweichende Aufgabenstellungen geübt, beispielsweise Kursanmeldungen oder eigene Inserate. Schwerpunkt ist die selbstständige Übertragung von Datenmodellierung, Rechten und Abläufen; ein kompletter zweiter Anwendungstyp gehört nicht automatisch zum Kernshop.
+Danach werden kleine abweichende Aufgabenstellungen geübt, beispielsweise Kursanmeldungen oder eigene Inserate. Schwerpunkt ist die selbstständige Übertragung von Datenmodellierung, Rechten und Abläufen.
 
 ## Spätere Erweiterungen
 

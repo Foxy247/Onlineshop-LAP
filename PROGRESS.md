@@ -5,7 +5,7 @@
 - Kapitel: 2 – Produkte darstellen (Grundlagen werden weiter geübt)
 - zuletzt überprüfte Quest: ein Produkt als Objekt
 - Status: `COMPLETED`
-- aktuell bearbeitetes Thema: Laravel-Übergang vorbereiten; sichere HTML-Ausgabe bleibt offen
+- aktuell bearbeitetes Thema: sichere HTML-Ausgabe vorbereiten
 
 ## Erledigte Schritte
 
@@ -48,24 +48,14 @@
 
 ## Nächster Meilenstein
 
-Die Laravel-Entwicklungsumgebung gemeinsam vorbereiten und den bisherigen Produktablauf schrittweise in Laravel nachvollziehen. Die geplante Produktübersicht mit drei Produkten bleibt ein späterer Meilenstein.
+Eine Produktübersicht mit drei Produkten schrittweise aufbauen: einzelne Werte, Produktobjekte, Array und Schleife.
 
-Laravel und eine Datenbankanbindung sind noch nicht im Projekt eingerichtet. Die Datei `index.php` ist weiterhin der bisherige PHP-Übungsstand.
-
-## Technologieentscheidung vom 17.11.2026
-
-- Emanuel hat Laravel als Backend-Framework für den Online-Shop gewählt. PHP bleibt die Programmiersprache.
-- Architektur, Roadmap und Lernziele berücksichtigen den schrittweisen Übergang zu Laravel mit serverseitigen Blade-Views, MySQL, Query Builder und Eloquent.
-- Lokal geprüft: XAMPP-CLI verwendet PHP 8.0.28; im Terminal stehen PHP 8.5.12 und Composer 2.8.12 aus `~/.config/herd-lite/bin` zur Verfügung. Das bestätigt noch keine funktionsfähige Laravel-Installation oder passende Apache-Laufzeit.
-- Ziel für die Einrichtung ist Laravel 13 mit mindestens PHP 8.3 laut offizieller Dokumentation. Abhängigkeiten, Erweiterungen und konkrete Version werden bei der Installation geprüft. XAMPPs bisherige PHP-Laufzeit genügt dafür nicht.
-- Diese Entscheidung dokumentiert den neuen Lernweg, nicht neu nachgewiesene Laravel-Kenntnisse. Die zuletzt überprüfte Quest und ihr Status bleiben unverändert.
+Eine Datenbank wurde noch nicht angelegt.
 
 ## Nächste Quest
 
-Zunächst gemeinsam klären, welche PHP-Laufzeit die Laravel-Anwendung ausführen soll, wofür Composer benötigt wird und wie der bestehende Übungsstand beim Einrichten erhalten bleibt. Erst nach diesem Planungsgespräch die kleine Einrichtungsquest formulieren.
-
-Die bisherige Quest zur sicheren HTML-Ausgabe bleibt offen: Emanuel soll das Verhalten von HTML im Produktnamen untersuchen und später auch Blades standardmäßig escapte Ausgabe erklären und testen können. Sie ist durch die Framework-Entscheidung nicht abgeschlossen.
+Die offene Quest zur sicheren HTML-Ausgabe gemeinsam vorbereiten: Emanuel untersucht das Beispiel mit HTML im tatsächlichen Produktnamen in `index.php` und überlegt, welches Verhalten gewünscht ist. Danach Umsetzung mit `htmlspecialchars()` und Tests festlegen. Die Quest ist noch nicht abgeschlossen.
 
 ## Vereinbarte Eingrenzung
 
-Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang; Bestände und zusätzliche Produktstatus sind Erweiterungen. Vor neuen Quests wird der nächste Schritt gemeinsam erarbeitet. Diese Entscheidung ist kein Nachweis neuer Programmierkenntnisse.
+Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang. Bestände und zusätzliche Produktstatus sind Erweiterungen. Vor neuen Quests wird der nächste Schritt gemeinsam erarbeitet. Der Kernshop wird zunächst ohne Backend-Framework umgesetzt.
