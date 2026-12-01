@@ -8,6 +8,12 @@ Er soll die wichtigsten Abläufe eines einfachen Shops verständlich darstellen.
 
 Der Kernshop soll nach ausreichender Übung innerhalb von sechs Stunden programmiert werden können.
 
+## Referenz für den vollständigen Shop
+
+Die von Emanuel am 27.11.2026 festgelegte Aufgabenreferenz ist [ToDo.docx](references/ToDo.docx). Ihre vollständige Checkliste steht in [TODO.md](TODO.md). Alle darin enthaltenen Punkte gehören zum geplanten Gesamtumfang dieses PHP-Projekts.
+
+Die folgenden Kernregeln beschreiben den ersten funktionsfähigen Shop und den kleineren Sechs-Stunden-Übungskern. Frühere Bezeichnungen wie „optional“ oder „spätere Erweiterung“ schließen die Punkte der To-do-Referenz nicht mehr aus dem Gesamtprojekt aus. Administration, E-Mail-Verifizierung, Kontoeinstellungen, Adressauswahl, Zahlungsartauswahl, Rechnungen/PDF, Auswertungen und weitere Bestellstatus sind eingeplant. Details und offene Begriffe werden vor der jeweiligen Quest geklärt und hier ergänzt. Echte Verkäufe und Zahlungen sind weiterhin nicht vorgesehen.
+
 ## Verbindlicher Mindestumfang
 
 Zum Kern gehören Produktliste, Session-Warenkorb mit Mengenänderung und Entfernen, serverseitige Summen, Registrierung, Login und Logout, einfache Bestellungen mit Bestellpositionen und historischen Preisen sowie die Anzeige eigener Bestellungen.
@@ -45,7 +51,7 @@ Ein Kunde darf keine fremden Bestellungen ansehen oder verändern.
 
 Ein vollständiger Administrationsbereich gehört nicht automatisch zum Sechs-Stunden-Kern.
 
-Er kann später als Erweiterung ergänzt werden.
+Für das Gesamtprojekt ist der Administrationsbereich gemäß `TODO.md` eingeplant: Benutzer- und Produktverwaltung, Benutzerprüfung, Auswertungen, Bestellübersicht sowie die Status „Delivered“ und „Canceled“. Die genauen Berechtigungen und Regeln werden vor der Umsetzung gemeinsam festgelegt.
 
 ## Produktübersicht
 
@@ -96,7 +102,7 @@ Die E-Mail-Adresse muss gültig sein und darf nicht bereits verwendet werden.
 
 Das Passwort muss sicher gespeichert werden und darf später nicht im Klartext angezeigt werden.
 
-Weitere Profildaten sind optionale Erweiterungen.
+Weitere Profildaten und Kontoeinstellungen sowie E-Mail-Verifizierung sind gemäß `TODO.md` für den vollständigen Shop eingeplant. Die benötigten Felder und Abläufe sind noch zu konkretisieren.
 
 ## Login und Logout
 
@@ -145,7 +151,7 @@ Für den Kernshop genügt ein einfacher Status:
 
 - `pending` – die Bestellung wurde angelegt
 
-Weitere Zustände wie bezahlt, versendet, storniert oder abgeschlossen können später ergänzt werden.
+Für den vollständigen Shop sieht `TODO.md` „in progress“, „Delivered“ und „Canceled“ vor. Vor der Umsetzung werden ihre Bedeutung, erlaubte Übergänge und die Zuordnung zum bisherigen `pending` gemeinsam festgelegt. Andere Zustände bleiben optional.
 
 ## Verhalten bei Fehlern
 
@@ -163,7 +169,7 @@ Fehler dürfen keine Bestellung mit ungültigen oder unvollständigen Daten erze
 
 ## Nicht Teil des Kernshops
 
-Folgende Funktionen sind mögliche spätere Erweiterungen:
+Die folgende Liste grenzt den kleineren Übungskern ab. Einträge, die auch in `TODO.md` stehen, sind verbindlich geplante weitere Meilensteine des Gesamtprojekts; die übrigen sind mögliche spätere Erweiterungen:
 
 - Lagerbestand, Bestandsprüfungen und Lagerverwaltung
 - zusätzliche Produktstatus wie aktiv oder inaktiv

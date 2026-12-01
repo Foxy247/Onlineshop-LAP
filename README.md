@@ -21,6 +21,14 @@ Open the project folder under XAMPP's `htdocs` in VS Code. Start Apache in XAMPP
 
 The binding minimum scope and business rules are documented in `docs/SHOP_DESIGN.md`. Optional features are deferred so the core can be practised within the six-hour budget, including testing and debugging. Timed practice will determine whether the scope fits. Basic security and data integrity remain required.
 
+## Full Project Scope and To-do Reference
+
+The complete planned shop follows the supplied [ToDo.docx](docs/references/ToDo.docx). A verbatim checklist with the original hierarchy, milestone mapping and open questions is available in [docs/TODO.md](docs/TODO.md).
+
+The full scope includes administration, verification, account settings, addresses, payment method selection, invoices/PDF, analytics and further order statuses. These are planned milestones beyond the smaller six-hour practice core. The project remains a learning shop without real payments. Checklist items are completed only after implementation, testing and an understanding check.
+
+The reference was copied unchanged from the local LAP2025 folder on 27 November 2026. It is a project snapshot, not an automatically synchronised link. This scope applies to the PHP project; the parallel Laravel project has its own harness.
+
 ## Working Method
 
 I program the features myself. Codex supports me with small mini-quests, graduated hints, code reviews, and questions that check my understanding. A quest is only completed after the implementation has been reviewed and I can explain the essential concepts.
@@ -31,6 +39,8 @@ The working rules for Codex are documented in `AGENTS.md`. The current status an
 
 ## Project Documents
 
+- `docs/references/ToDo.docx` – supplied reference for the full planned feature scope
+- `docs/TODO.md` – complete checklist, milestone mapping and open questions
 - `AGENTS.md` – collaboration with Codex
 - `ROADMAP.md` – major development and learning chapters
 - `PROGRESS.md` – current verified status

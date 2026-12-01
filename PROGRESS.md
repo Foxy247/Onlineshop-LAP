@@ -56,6 +56,10 @@ Eine Datenbank wurde noch nicht angelegt.
 
 Die offene Quest zur sicheren HTML-Ausgabe gemeinsam vorbereiten: Emanuel untersucht das Beispiel mit HTML im tatsächlichen Produktnamen in `index.php` und überlegt, welches Verhalten gewünscht ist. Danach Umsetzung mit `htmlspecialchars()` und Tests festlegen. Die Quest ist noch nicht abgeschlossen.
 
+## Aufgabenreferenz und Gesamtumfang
+
+Am 27.11.2026 wurde `docs/references/ToDo.docx` als Referenz aufgenommen. Die vollständige Aufgabenliste und Meilenstein-Zuordnung stehen in `docs/TODO.md`. Die Liste erweitert das Gesamtziel unter anderem um Administration, Verifizierung, Kontoeinstellungen, Adressen und Rechnungen. Die Aufnahme ist eine Planungsänderung; keine zusätzliche Programmierquest wurde dadurch abgeschlossen. Der oben dokumentierte Lernstand und die nächste Quest bleiben bestehen.
+
 ## Vereinbarte Eingrenzung
 
-Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang. Bestände und zusätzliche Produktstatus sind Erweiterungen. Vor neuen Quests wird der nächste Schritt gemeinsam erarbeitet. Der Kernshop wird zunächst ohne Backend-Framework umgesetzt.
+Der Mindestumfang aus `docs/SHOP_DESIGN.md` bildet den ersten Kern und den späteren Sechs-Stunden-Übungsdurchlauf. Danach folgen die weiteren geplanten Meilensteine aus `docs/TODO.md`. Bestände und zusätzliche Produktstatus sind weiterhin optionale Erweiterungen; die Bestellstatus aus der To-do-Referenz sind dagegen eingeplant. Vor neuen Quests wird der nächste Schritt gemeinsam erarbeitet. Der Shop wird in PHP ohne Backend-Framework umgesetzt.

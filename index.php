@@ -1,20 +1,17 @@
 <?php
 
+use Model\Product;
+
+require_once __DIR__ . '/vendor/autoload.php';
+
 $shopname = "Foxy's Brilliant Emporium";
 $greeting = "Welcome to my Brilliant Emporium";
 
 $isShopOpen = true;
 
-class Product 
-{
-    public string $name;
-    public string $description;
-    public int $priceInCents;
-}
-
 
 $product = new Product();
-$product->name = "Fox <button>Apple</button>o";
+$product->name = "Fox Apple";
 $product->description = "An apple a day keeps the fox away";
 $product->priceInCents = 299;
 
@@ -36,8 +33,8 @@ $product->priceInCents = 299;
         <h1><?= $shopname ?></h1>
         <p><?= $greeting ?></p>
         <br>
-        <h2><?= $product->name ?></h2> 
-        <p><?= $product->description ?></p>
+        <h2><?= htmlspecialchars($product->name) ?></h2>
+        <p><?= htmlspecialchars($product->description) ?></p>
         <p><?= $product->priceInCents ?> Cent</p>
     <?php else: ?>
         <h1>The shop is undergoing maintenance.</h1>

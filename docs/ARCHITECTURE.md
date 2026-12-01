@@ -6,7 +6,7 @@ Diese Datei beschreibt die aktuelle technische Struktur des Online-Shops.
 
 Sie beginnt bewusst klein und wird nur erweitert, wenn im Projekt eine technische Entscheidung tatsächlich getroffen und umgesetzt wurde.
 
-Fachliche Shopregeln gehören in `SHOP_DESIGN.md`. Lernziele gehören in `LEARNING_GOALS.md`.
+Fachliche Shopregeln gehören in `SHOP_DESIGN.md`. Der vollständige geplante Funktionsumfang steht in `TODO.md` mit der Referenz `references/ToDo.docx`. Lernziele gehören in `LEARNING_GOALS.md`. Die Aufnahme eines To-dos bedeutet keine bereits umgesetzte technische Architektur.
 
 ## Aktuelle technische Struktur
 
@@ -49,6 +49,20 @@ MVC steht für:
 - Controller
 
 Die Trennung soll verständlich und praktisch bleiben. Zusätzliche Architekturmuster werden nur eingeführt, wenn sie ein konkretes Problem im aktuellen Shop lösen.
+
+## Orientierung am LAP2025-Shop
+
+Für den Aufbau des PHP-Shops dient `/Applications/XAMPP/xamppfiles/htdocs/LAP2025` als verbindliches Dateiziel der Quests. Jede Quest benennt die konkrete Referenzdatei und wird so geplant, dass ihre Zieldatei am Ende in Aufbau, Benennung und Implementierung damit übereinstimmt. Vor dem Abschluss jeder Quest werden beide Dateien erneut gelesen und per Diff verglichen. Funktionale Ähnlichkeit allein genügt nicht. Die verbindlichen Planungs- und Vergleichsregeln stehen in `../AGENTS.md`.
+
+Im Referenzshop sind diese Schreibweisen vorhanden und bei entsprechenden neuen Ordnern zu verwenden:
+
+- `Model/`, zum Beispiel `Model/Product.php` mit `namespace Model`
+- `Controller/`, zum Beispiel `Controller/ProductController.php`
+- `Requests/`
+- `Middleware/`
+- `Templates/`
+
+Insbesondere lautet die Orientierung für den Model-Ordner `Model/` statt `models/`. Die Liste beschreibt die Referenz und bedeutet nicht, dass diese Ordner bereits alle im Lernprojekt angelegt sind. Vor Änderungen an bestehenden Pfaden werden betroffene Einbindungen und gegebenenfalls Namespaces geprüft. Benötigte Teile werden schrittweise aufgebaut. Vorbereitende Zwischenstände und notwendige Abweichungen werden vorab gemeinsam mit Emanuel vereinbart und dokumentiert. Der vollständige Referenzzustand einer Datei bleibt als Ziel sichtbar; ein Zwischenstand wird nicht als vollständige Übereinstimmung bezeichnet.
 
 ## Geplanter Request Flow
 
@@ -218,7 +232,10 @@ Onlineshop-LAP/
 └── docs/
     ├── SHOP_DESIGN.md
     ├── ARCHITECTURE.md
-    └── LEARNING_GOALS.md
+    ├── LEARNING_GOALS.md
+    ├── TODO.md
+    └── references/
+        └── ToDo.docx
 ```
 
 Die Übersicht zeigt die Anwendungs- und Harness-Dateien. Sie wird bei tatsächlichen Strukturänderungen aktualisiert.

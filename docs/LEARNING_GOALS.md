@@ -10,7 +10,7 @@ Ein Lernziel gilt nicht allein deshalb als erreicht, weil der Code funktioniert.
 
 ## Priorität und selbstständiges Arbeiten
 
-Die für den Mindestumfang aus `SHOP_DESIGN.md` benötigten Kenntnisse werden zuerst geübt. Die übrigen Lernziele sind Vertiefungen und verlangen keine zusätzlichen Shopfunktionen im Sechs-Stunden-Durchlauf. Bestände und zusätzliche Produktstatus gehören zu diesen Erweiterungen.
+Die für den Mindestumfang aus `SHOP_DESIGN.md` benötigten Kenntnisse werden zuerst geübt. Die übrigen Lernziele sind Vertiefungen und verlangen keine zusätzlichen Shopfunktionen im Sechs-Stunden-Durchlauf. Bestände und zusätzliche Produktstatus gehören zu diesen Erweiterungen. Die weiterführenden Funktionen aus `TODO.md` sind jedoch für den vollständigen Shop eingeplant; ihre Lernziele werden passend zur jeweiligen Quest konkretisiert.
 
 Emanuel soll vor einer Aufgabe selbst überlegen können, welches Problem vorliegt, welche Daten benötigt werden und welcher kleine Schritt zum nächsten Meilenstein führt. Vorschläge werden gemeinsam geprüft und in eine überschaubare Aufgabe übersetzt.
 
@@ -366,6 +366,20 @@ Dazu soll er:
 - wichtige Sicherheitsregeln auch unter Zeitdruck anwenden
 
 Die sechs Stunden messen nicht die erste Lernphase. Sie bilden einen späteren, vorbereiteten Abschlussdurchlauf.
+
+## Lernziele aus der To-do-Referenz
+
+Über den Übungskern hinaus soll Emanuel die Funktionen aus `TODO.md` selbst entwickeln und erklären können:
+
+- E-Mail-Verifizierung und administrative Benutzerprüfung unterscheiden
+- eigene Kontodaten, Adressen und Passwörter mit passenden Rechten verwalten
+- Benutzer- und Produktverwaltung mit CRUD und Datenintegrität verbinden
+- Lieferadresse, Rechnungsadresse und Zahlungsart im Checkout verarbeiten
+- Rechnungen erzeugen und eigene PDF-Rechnungen geschützt bereitstellen
+- erlaubte Bestellstatuswechsel modellieren und prüfen
+- vereinbarte Kennzahlen aus gespeicherten Daten berechnen
+
+Die konkreten Anforderungen und technischen Hilfsmittel werden vor der jeweiligen Quest gemeinsam festgelegt. Diese Ziele sind durch ihre Aufnahme noch nicht erreicht.
 
 ## Übertragung auf andere Aufgabenstellungen
 

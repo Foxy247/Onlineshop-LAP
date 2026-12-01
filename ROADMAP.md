@@ -8,7 +8,7 @@ Die Lernphase darf länger dauern. Nach ausreichender Übung soll der definierte
 
 Die Roadmap beschreibt große Lern- und Entwicklungsabschnitte. Konkrete Mini-Quests entstehen jeweils aus dem aktuellen Projektstand.
 
-Der Mindestumfang aus `docs/SHOP_DESIGN.md` hat Vorrang vor Erweiterungen. Nach Übungsdurchläufen werden Zeitbedarf und Umfang überprüft. Das Sechs-Stunden-Ziel umfasst auch Tests und Fehlersuche. Bei Zeitproblemen werden optionale Funktionen zurückgestellt. Grundlegende Sicherheit und Datenintegrität bleiben erforderlich.
+Der gewünschte Gesamtumfang steht in `docs/TODO.md` auf Grundlage von `docs/references/ToDo.docx`. Der Mindestumfang aus `docs/SHOP_DESIGN.md` wird als erster Kern aufgebaut; anschließend folgen die weiteren geplanten Meilensteine der Referenz. Nach Übungsdurchläufen werden Zeitbedarf und Umfang überprüft. Das Sechs-Stunden-Ziel umfasst auch Tests und Fehlersuche. Bei Zeitproblemen werden optionale Funktionen zurückgestellt. Grundlegende Sicherheit und Datenintegrität bleiben erforderlich.
 
 Vor jeder Mini-Quest werden Problem, mögliche Lösungswege und der nächste kleine Schritt gemeinsam besprochen.
 
@@ -123,9 +123,35 @@ Während des Abschlussdurchlaufs wird dokumentiert:
 
 Danach werden kleine abweichende Aufgabenstellungen geübt, beispielsweise Kursanmeldungen oder eigene Inserate. Schwerpunkt ist die selbstständige Übertragung von Datenmodellierung, Rechten und Abläufen.
 
-## Spätere Erweiterungen
+## Kapitel 10 – Verifizierung und Kontoeinstellungen
 
-Diese Funktionen gehören nicht automatisch zum Sechs-Stunden-Kern:
+- E-Mail-Verifizierung nach der Registrierung planen und umsetzen
+- Kontoeinstellungen für Adresse, Passwort und allgemeine Informationen entwickeln
+- Änderungsrechte und Validierung prüfen
+- Einzelheiten vor den Quests gemeinsam festlegen
+
+## Kapitel 11 – Vollständiger Checkout und Rechnungen
+
+- Bedeutung von „Email“ im Checkout klären und umsetzen
+- Lieferadresse, Rechnungsadresse und Zahlungsart auswählen
+- Rechnung erzeugen und als PDF bei den eigenen Bestellungen abrufen
+- Bestellstatus „in progress“ festlegen und zum bisherigen `pending` abgrenzen
+- historische Bestelldaten und Zugriffsschutz erhalten
+
+## Kapitel 12 – Administration und Auswertungen
+
+- Benutzer anlegen, anzeigen, ändern und löschen (CRUD) sowie „User Verification“ konkretisieren
+- Produkte verwalten (CRUD)
+- Bestellungen administrativ anzeigen
+- Status „Delivered“ und „Canceled“ mit erlaubten Übergängen umsetzen
+- gewünschte Analytics-Kennzahlen klären und darstellen
+- Adminrechte serverseitig prüfen und bestehende Bestelldaten bei Änderungen schützen
+
+Diese Kapitel sind feste Ziele des Gesamtprojekts aus `docs/TODO.md`. Ihre Reihenfolge kann nach Lernstand und Abhängigkeiten angepasst werden. Der vollständige Shop ist erst nach Prüfung aller vereinbarten To-dos erreicht; Kapitel 9 prüft lediglich den kleineren Übungskern.
+
+## Weitere Funktionen außerhalb des Übungskerns
+
+Diese Funktionen gehören nicht automatisch zum Sechs-Stunden-Kern. Die in `docs/TODO.md` aufgeführten Funktionen (insbesondere Adressen, Passwortänderung und Administration) sind bereits für das Gesamtprojekt eingeplant. Nur die übrigen Punkte dieser Liste bleiben optional:
 
 - Produktdetailseite
 - Kategorien und Suche
@@ -141,4 +167,4 @@ Diese Funktionen gehören nicht automatisch zum Sechs-Stunden-Kern:
 - komplexeres Routing
 - JavaScript- und Fetch-Erweiterungen
 
-Erweiterungen werden nur eingeführt, wenn ihr konkreter Nutzen für den aktuellen Shop erklärt werden kann.
+Für alle weiteren Funktionen werden Nutzen, Umfang und Voraussetzungen vor der jeweiligen Quest erklärt. Geplante To-dos dürfen nicht aufgrund ihrer früheren Einstufung als Erweiterung entfallen.
