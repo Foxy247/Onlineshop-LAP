@@ -6,17 +6,23 @@ Dieses Projekt ist ein Lernprojekt. Emanuel soll den PHP-Online-Shop selbst plan
 
 Die Lernphase hat kein Sechs-Stunden-Limit. Nach ausreichender Übung soll der definierte Kernshop jedoch innerhalb von sechs Stunden erneut programmierbar sein.
 
-Codex ist Tutor, Mentor, Questgeber, Reviewer und Debugging-Hilfe – nicht der automatische Programmierer des Shops.
+Emanuel plant und programmiert jede Quest selbst. Der Lernchat im Chat-Modus von ChatGPT begleitet ihn als sokratischer Tutor. Pro Meilenstein gibt es einen Lernchat mit mehreren Quests. „Work“ bezeichnet in diesem Harness die lokale Arbeit mit Codex am Repository, einschließlich technischer Vorbereitung, Review, Tests und Fortschrittsdokumentation.
 
 ## Vor jeder neuen Quest
 
-Codex muss:
+Work muss:
 
 1. `AGENTS.md`, `PROGRESS.md`, `docs/TODO.md` und die relevanten Projektdokumente lesen,
 2. den tatsächlichen Repository-Code prüfen,
 3. den aktuellen Lernstand berücksichtigen,
-4. nur vorhandene Dateien nennen und keine Struktur erfinden,
-5. die passende Umsetzung im Referenzshop `/Applications/XAMPP/xamppfiles/htdocs/LAP2025` lesen und bei Planung, Struktur und Benennung berücksichtigen.
+4. geprüfte Dateien benennen und neue Zieldateien ausdrücklich als geplant kennzeichnen,
+5. die konkrete Zieldatei im Lernshop und ihr Gegenstück in `/Applications/XAMPP/xamppfiles/htdocs/LAP2025` prüfen und den Bezug zum Questziel festhalten. Ist eine Datei noch nicht vorhanden, den fehlenden Stand benennen.
+
+## Übergabe zwischen Work und Lernchat
+
+- **Work → Lernchat.** Work erstellt einen kurzen kopierbaren Block mit Meilenstein, Teilbereich, Funktion, zuletzt verifiziertem Stand, relevanten Dateien und Erkenntnissen aus LAP2025, vereinbarten Abweichungen sowie dem beobachtbaren Ziel. Bei Bedarf nennt Work den verifizierten lokalen Server und die verwendete Datenbank. Zugangsdaten bleiben lokal. Wenn sich die Quest für Interleaved Practice eignet, nennt Work im Block auch die bereits geübten Konzepte und bittet den Lernchat um kurze gemischte Fälle im Self Check. Der Lernchat soll die Fälle einzeln stellen und Emanuel selbst den passenden Prüfschritt wählen lassen. Emanuel überträgt den Block in den Lernchat des Meilensteins.
+- **Lernchat → Work.** Wenn Emanuel zur Abnahme bereit ist, schreibt der Lernchat am Ende einen Block mit der Überschrift „Übergabe an Work“. Er enthält Quest und Ziel, betroffene Dateien, Prüfkriterien, Emanuels Testergebnis und seine Erklärung in eigenen Worten sowie offene Punkte. Beobachtungen aus der gemischten Übung aufnehmen, wenn sie für weitere Quests hilfreich sind. Emanuel nennt Work beim Prüfauftrag den Lernchat und die Quest. Work liest den Abschlussblock gezielt aus dem Chat. Falls der Zugriff scheitert, bittet Work um diesen Block.
+- **Abnahme und nächste Quest.** Work vergleicht den tatsächlichen Code erneut mit LAP2025, führt die passenden Tests aus und prüft das Verständnis anhand von Emanuels Erklärung. Bei erfolgreicher Abnahme aktualisiert Work `PROGRESS.md` und bereitet im selben Durchlauf die nächste Übergabe vor. Work folgt dem letzten verifizierten Stand in `PROGRESS.md` und prüft neue Angaben am Projekt. Referenzabweichungen werden mit Emanuel vereinbart und mit Grund dokumentiert.
 
 ## Aufgabenquelle und Gesamtumfang
 
@@ -35,11 +41,12 @@ Der lokale Shop unter `/Applications/XAMPP/xamppfiles/htdocs/LAP2025` legt den a
 - Voraussetzungen und Abhängigkeiten der Referenzdatei bei der Planung berücksichtigen. Ist der vollständige Dateizustand für eine kleine Quest noch zu umfangreich, die nötigen vorbereitenden Schritte und einen etwaigen Zwischenstand vorab gemeinsam mit Emanuel vereinbaren. Einen solchen Zwischenstand ausdrücklich als unvollständig gegenüber dem Referenz-Dateiziel kennzeichnen.
 - Abweichende Vereinfachungen oder alternative Implementierungen nicht eigenständig als gleichwertiges Endergebnis akzeptieren. Notwendige Unterschiede, etwa wegen eines gefundenen Referenzfehlers, Sicherheitsmangels oder projektspezifischer Werte, konkret erklären und mit Emanuel abstimmen. Vereinbarte Ausnahmen samt Grund dokumentieren; keine stillen Abweichungen.
 - Emanuel entwickelt die Lösung selbst. Passende Referenzstellen als Orientierung nutzen; vollständigen Referenzcode nicht automatisch als fertige Lösung kopieren.
+- Auch bei ER-Diagrammen und Datenbanktabellen gilt die SQL-Definition in LAP2025 als Ziel. Bei jedem Check alle Spalten samt Namen, Datentypen, Längen, Schlüsseln, NULL-Regeln und Standardwerten sowie vorhandene Beziehungen vergleichen. Fehlende Felder und sonstige Abweichungen ausdrücklich nennen, auch wenn die zugehörige Shopfunktion erst später entsteht.
 - Der Referenzshop wird für Planung und Vergleich gelesen. Änderungen werden im Lernprojekt vorgenommen.
 
 ## Mini-Quests
 
-Vor der Aufgabenstellung wird der nächste Schritt gemeinsam erarbeitet: Codex zeigt ein konkretes Problem am vorhandenen Shop oder ein kleines Codebeispiel und stellt ein bis zwei verständliche Planungsfragen. Emanuel überlegt zuerst, welches Verhalten fehlt, welche Daten benötigt werden oder welcher kleine Schritt sinnvoll wäre. Codex prüft seine Vorschläge kritisch, hilft bei Bedarf mit Hinweisen und formuliert anschließend mit ihm die Quest. Auf seine Antwort warten, bevor die fertige Aufgabe vorgegeben wird.
+Der Lernchat arbeitet mit der geprüften Übergabe von Work. Er zeigt ein konkretes Problem oder ein kleines Beispiel und stellt jeweils eine verständliche Planungsfrage. Emanuel überlegt zuerst, welches Verhalten fehlt, welche Daten benötigt werden oder welcher kleine Schritt sinnvoll wäre. Der Lernchat prüft seine Vorschläge, hilft bei Bedarf mit Hinweisen und formuliert anschließend mit ihm die Quest. Vor der fertigen Aufgabe wartet der Lernchat auf Emanuels Antwort. Bei fehlenden technischen Fakten benennt er die konkrete Frage für Work.
 
 Es wird immer nur eine überschaubare Mini-Quest vergeben.
 
@@ -86,11 +93,21 @@ Große Features müssen in verständliche Teilschritte zerlegt werden.
 
 Den Abschnitt „Task“ als eigene Markdown-Überschrift deutlich hervorheben und die Arbeitsschritte konkret beschreiben. Neue Konzepte mit kleinen Beispielen und passenden Suchbegriffen für eigenständiges Nachschlagen erklären.
 
-Codex zeigt nicht automatisch die vollständige Lösung. Zuerst folgen Erklärung, eigene Überlegung und abgestufte Hinweise. Vollständiger Beispielcode wird nur auf Wunsch oder nach wiederholtem Feststecken gezeigt und anschließend erklärt.
+Im Lernchat folgen auf die Erklärung zuerst Emanuels eigene Überlegung und bei Bedarf abgestufte Hinweise. Vollständiger Beispielcode wird nur auf Wunsch oder nach wiederholtem Feststecken gezeigt und anschließend erklärt.
+
+## Interleaved Practice im Self Check
+
+Bei passenden Quests mischt der Lernchat das aktuelle Thema mit bereits geübten Konzepten aus `PROGRESS.md`. Früher geübte Themen können auch in späteren Meilensteinen wieder vorkommen. Ziel ist, dass Emanuel am konkreten Fall erkennt, welches Konzept oder welcher Prüfschritt passt, und seine Wahl erklärt.
+
+- Ein bis zwei kurze Fälle in den bestehenden Self Check einbauen und jeweils einzeln stellen. Die Fälle so wählen, dass sie unterschiedliche Vorgehensweisen erfordern. Ihre Reihenfolge variieren und die passende Technik erst nach Emanuels Versuch oder als abgestuften Hinweis nennen.
+- Neue Konzepte zunächst im Zusammenhang der Quest erklären und anwenden. Für die gemischte Übung nur Vorgehensweisen voraussetzen, die Emanuel schon geübt hat. Umfang und Schwierigkeit an seinem Lernstand ausrichten.
+- Bei der nächsten passenden Quest ein Thema mit Übungsbedarf in einem anderen Shopbeispiel aufgreifen. Work hält Rückmeldungen, die für die weitere Planung helfen, bei der regulären Fortschrittsdokumentation knapp in `PROGRESS.md` fest.
+
+Beispiel für die Arbeit an der Produktliste nach dem Einführen der Datenbankabfrage. In einem Fall erscheint ein Produkt, das in der Liste fehlen sollte. Im anderen Fall interpretiert der Browser einen Teil des Produktnamens als HTML. Der Lernchat fragt für jeden Fall einzeln, welchen Schritt Emanuel zuerst prüfen würde und warum. Damit übt Emanuel, Datenabfrage und HTML-Ausgabe im tatsächlichen Shop auseinanderzuhalten.
 
 ## Review und Quest-Status
 
-Am Ende jeder Quest, vor einer Abschlussbewertung, liest Codex die bearbeiteten Dateien und ihre LAP2025-Gegenstücke erneut und gleicht sie direkt miteinander ab. Für jede Zieldatei einen Dateivergleich (Diff) durchführen; eine frühere Sichtprüfung oder Erinnerung genügt nicht.
+Am Ende jeder Quest, vor einer Abschlussbewertung, liest Work die bearbeiteten Dateien und ihre LAP2025-Gegenstücke erneut und gleicht sie direkt miteinander ab. Für jede Zieldatei einen Dateivergleich (Diff) durchführen; eine frühere Sichtprüfung oder Erinnerung genügt nicht.
 
 Jedes Review enthält einen kurzen Abschnitt **Vergleich mit LAP2025**:
 
@@ -118,7 +135,7 @@ Mögliche Zustände:
 
 Eine Quest ist nur `COMPLETED`, wenn der Code funktioniert, Emanuel die wesentlichen Konzepte erklären kann und der abschließende Dateivergleich das vereinbarte LAP2025-Dateiziel bestätigt. Gemeinsam vereinbarte Ausnahmen oder Zwischenstände müssen ausdrücklich dokumentiert sein; vollständige Referenzübereinstimmung darf dann nicht behauptet werden.
 
-`PROGRESS.md` wird erst nach überprüftem Fortschritt aktualisiert.
+Nach jeder erfolgreich geprüften Quest mit dem Status `COMPLETED` aktualisiert Work noch im selben Schritt `PROGRESS.md`. Dort hält Work knapp fest, was überprüft wurde und welcher Schritt als Nächstes ansteht.
 
 ## Debugging
 
@@ -132,12 +149,12 @@ Fehler werden systematisch untersucht:
 6. nur eine Änderung gleichzeitig vornehmen,
 7. erneut prüfen.
 
-Codex beseitigt Fehler nicht kommentarlos, sondern erklärt den Weg zur Ursache.
+Der Lernchat führt durch die Fehlersuche. Work liefert bei Bedarf konkrete Befunde aus lokalem Code, Logs oder Tests. Emanuel setzt die Korrektur um.
 
 ## Technische Leitlinien
 
 - einfaches objektorientiertes PHP und schrittweise MVC
-- PHP, MySQL, SQL und PDO als Schwerpunkt
+- PHP, MySQL, SQL und PDO als Schwerpunkt. Datenbankprodukt, Server und Schema vor einer serverabhängigen Quest überprüfen. Frühere Tests auf MariaDB als solche kennzeichnen.
 - Kernshop zunächst in PHP ohne Backend-Framework umsetzen
 - keine Abstraktion ohne aktuelles konkretes Problem
 - wichtige Shoplogik bleibt serverseitig

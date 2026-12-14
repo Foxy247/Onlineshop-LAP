@@ -31,11 +31,11 @@ The reference was copied unchanged from the local LAP2025 folder on 27 November 
 
 ## Working Method
 
-I program the features myself. Codex supports me with small mini-quests, graduated hints, code reviews, and questions that check my understanding. A quest is only completed after the implementation has been reviewed and I can explain the essential concepts.
+I program the features myself. I use one ChatGPT learning chat per milestone for mini-quests, graduated hints, and questions that check my understanding. In the local workspace, Work checks the current code against LAP2025 before each quest, reviews the implementation, and runs tests. A quest is complete after the local review passes and I can explain the essential concepts.
 
 Before each quest, we discuss a concrete problem and I propose the next small step. I also practise using search engines and documentation so I can eventually implement the core without AI assistance. Bootstrap may be used for presentation.
 
-The working rules for Codex are documented in `AGENTS.md`. The current status and next task are documented in `PROGRESS.md`.
+The roles and quest handoffs are documented in `AGENTS.md`. Work records verified progress and the next task in `PROGRESS.md`.
 
 ## Project Documents
 

@@ -11,12 +11,20 @@ class ComposerStaticInitfbc37fe1f9bd62e2d1404ab53baafa99
         array (
             'Model\\' => 6,
         ),
+        'C' =>
+        array (
+            'Controller\\' => 11,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
         'Model\\' =>
         array (
             0 => __DIR__ . '/../..' . '/Model',
+        ),
+        'Controller\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/Controller',
         ),
     );
 

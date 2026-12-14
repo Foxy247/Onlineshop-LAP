@@ -16,6 +16,10 @@ Emanuel soll vor einer Aufgabe selbst überlegen können, welches Problem vorlie
 
 Ziel ist, den Kernshop ohne KI-Hilfe mithilfe von Suchmaschinen und Dokumentation umsetzen zu können. Dazu gehören passende Suchbegriffe, das Lesen offizieller Beispiele, deren Anpassung an den eigenen Code und das eigenständige Testen. Bootstrap-Komponenten dürfen die Gestaltung vereinfachen, sofern ihre Verwendung verstanden wird.
 
+## Interleaved Practice
+
+Emanuel soll bereits geübte Konzepte in unterschiedlichen Shopaufgaben wiedererkennen und selbst entscheiden, welcher Lösungsweg oder Prüfschritt zum jeweiligen Fall passt. Er begründet seine Wahl anhand des beobachteten Verhaltens, etwa indem er Datenabfrage und HTML-Ausgabe als unterschiedliche Stellen im Ablauf einordnet. Die kurzen gemischten Übungen finden im Self Check statt. Der Ablauf steht in [AGENTS.md](../AGENTS.md#interleaved-practice-im-self-check).
+
 ## PHP-Grundlagen
 
 Emanuel soll verstehen und anwenden können:
